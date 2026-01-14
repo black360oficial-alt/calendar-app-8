@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Veterinária - Cuidado Preventivo e Responsável</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================== RESET E BASE ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background-color: #000000;
+            color: #FFFFFF;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ==================== CONTAINER GLOBAL ==================== */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            background-color: #000000;
+            padding: 32px 0;
+            border-bottom: 1px solid #6A1BFF;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #FFFFFF;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* ==================== SEÇÕES ==================== */
+        section {
+            background-color: #000000;
+            padding: 40px 0;
+        }
+
+        .section-title {
+            color: #FFFFFF;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-align: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #6A1BFF;
+        }
+
+        /* ==================== GRID DE CARDS ==================== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card {
+            background-color: #000000;
+            border: 1px solid #6A1BFF;
+            padding: 24px;
+            border-radius: 4px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: #8A3BFF;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #6A1BFF;
+        }
+
+        .card-icon {
+            width: 8px;
+            height: 8px;
+            background-color: #6A1BFF;
+            border-radius: 50%;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .card-subtitle {
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            opacity: 0.8;
+        }
+
+        .card-content {
+            color: #FFFFFF;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .card-list {
+            list-style: none;
+            margin: 16px 0;
+        }
+
+        .card-list li {
+            color: #FFFFFF;
+            font-size: 14px;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .card-list li:before {
+            content: "→";
+            color: #6A1BFF;
+            position: absolute;
+            left: 0;
+            font-weight: 600;
+        }
+
+        /* ==================== BOTÕES ==================== */
+        .btn {
+            display: inline-block;
+            background-color: #000000;
+            color: #FFFFFF;
+            border: 1px solid #6A1BFF;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #6A1BFF;
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .btn-full {
+            display: block;
+            width: 100%;
+        }
+
+        /* ==================== CARROSSEL (POST 1) ==================== */
+        .carousel-container {
+            background-color: #000000;
+            border: 1px solid #6A1BFF;
+            padding: 24px;
+            border-radius: 4px;
+        }
+
+        .carousel-slide {
+            background-color: #000000;
+            border: 1px solid #6A1BFF;
+            padding: 32px 24px;
+            text-align: center;
+            margin-bottom: 16px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .carousel-slide h3 {
+            color: #FFFFFF;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #6A1BFF;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .indicator.active {
+            opacity: 1;
+        }
+
+        /* ==================== CTA SECTION ==================== */
+        .cta-section {
+            background-color: #000000;
+            padding: 48px 0;
+            text-align: center;
+            border-top: 1px solid #6A1BFF;
+            border-bottom: 1px solid #6A1BFF;
+        }
+
+        .cta-title {
+            color: #FFFFFF;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cta-text {
+            color: #FFFFFF;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background-color: #000000;
+            padding: 32px 0;
+            text-align: center;
+            border-top: 1px solid #6A1BFF;
+        }
+
+        footer p {
+            color: #FFFFFF;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* ==================== MEDIA QUERIES - TABLET (481px - 1024px) ==================== */
+        @media (min-width: 481px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            header h1 {
+                font-size: 32px;
+            }
+
+            header p {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .card-title {
+                font-size: 18px;
+            }
+
+            .card-content {
+                font-size: 15px;
+            }
+
+            .carousel-slide {
+                min-height: 250px;
+            }
+
+            .carousel-slide h3 {
+                font-size: 20px;
+            }
+
+            .cta-title {
+                font-size: 26px;
+            }
+
+            .cta-text {
+                font-size: 16px;
+            }
+        }
+
+        /* ==================== MEDIA QUERIES - DESKTOP (acima de 1024px) ==================== */
+        @media (min-width: 1025px) {
+            .container {
+                padding: 0 32px;
+            }
+
+            header {
+                padding: 48px 0;
+            }
+
+            header h1 {
+                font-size: 40px;
+            }
+
+            header p {
+                font-size: 18px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 28px;
+                margin-bottom: 32px;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 32px;
+            }
+
+            .card {
+                padding: 32px;
+            }
+
+            .card-title {
+                font-size: 19px;
+            }
+
+            .card-content {
+                font-size: 15px;
+            }
+
+            .carousel-slide {
+                min-height: 300px;
+            }
+
+            .carousel-slide h3 {
+                font-size: 24px;
+            }
+
+            .cta-section {
+                padding: 64px 0;
+            }
+
+            .cta-title {
+                font-size: 32px;
+            }
+
+            .cta-text {
+                font-size: 18px;
+            }
+
+            .btn {
+                padding: 14px 32px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <div class="container">
+            <h1>Clínica Veterinária</h1>
+            <p>Cuidado Preventivo e Responsável para seu Pet</p>
+        </div>
+    </header>
+
+    <!-- ==================== SEÇÃO REELS ==================== -->
+    <section id="reels">
+        <div class="container">
+            <h2 class="section-title">Conteúdos Essenciais</h2>
+
+            <div class="cards-grid">
+
+                <!-- REEL 1 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"></div>
+                        <h3 class="card-title">Por que seu pet só vai ao veterinário quando está doente?</h3>
+                    </div>
+                    <p class="card-subtitle">Medicina preventiva salva vidas</p>
+                    <div class="card-content">
+                        <p>Você costuma levar seu pet ao veterinário apenas quando ele está doente?</p>
+                        <p style="margin-top: 12px;">A medicina veterinária preventiva é essencial para identificar problemas de saúde antes que se tornem graves. Consultas regulares aumentam a qualidade de vida do pet e evitam tratamentos mais complexos no futuro.</p>
+                    </div>
+                    <a href="#contato" class="btn btn-full">Agende um check-up preventivo</a>
+                </div>
+
+                <!-- REEL 2 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"></div>
+                        <h3 class="card-title">Preço não deve ser o único critério</h3>
+                    </div>
+                    <p class="card-subtitle">Qualidade e segurança em primeiro lugar</p>
+                    <div class="card-content">
+                        <p>Escolher um veterinário apenas pelo preço pode trazer riscos à saúde do seu pet.</p>
+                        <p style="margin-top: 12px;">Atendimento qualificado, diagnóstico correto e acompanhamento adequado fazem toda a diferença no tratamento e na recuperação do animal.</p>
+                    </div>
+                    <a href="#servicos" class="btn btn-full">Conheça nossos serviços</a>
+                </div>
+
+                <!-- REEL 3 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"></div>
+                        <h3 class="card-title">Sinais de alerta que não devem ser ignorados</h3>
+                    </div>
+                    <p class="card-subtitle">Saiba quando procurar ajuda profissional</p>
+                    <div class="card-content">
+                        <p>Alguns sinais indicam que seu pet precisa de avaliação veterinária:</p>
+                        <ul class="card-list">
+                            <li>Mudanças de comportamento</li>
+                            <li>Perda de apetite</li>
+                            <li>Vômitos recorrentes</li>
+                            <li>Coceira excessiva</li>
+                            <li>Apatia e desânimo</li>
+                        </ul>
+                    </div>
+                    <a href="#contato" class="btn btn-full">Procure um veterinário de confiança</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO POSTS ==================== -->
+    <section id="posts">
+        <div class="container">
+            <h2 class="section-title">Informações Importantes</h2>
+
+            <!-- POST 1 - CARROSSEL -->
+            <div class="carousel-container">
+                <h3 class="card-title" style="text-align: center; margin-bottom: 24px;">Erros comuns que comprometem a saúde do pet</h3>
+
+                <div class="carousel-slide">
+                    <h3>Erros comuns que colocam a saúde do seu pet em risco</h3>
+                </div>
+
+                <div class="carousel-slide">
+                    <h3>Automedicar sem orientação veterinária</h3>
+                </div>
+
+                <div class="carousel-slide">
+                    <h3>Deixar de realizar consultas de rotina</h3>
+                </div>
+
+                <div class="carousel-slide">
+                    <h3>Ignorar mudanças no comportamento</h3>
+                </div>
+
+                <div class="carousel-slide">
+                    <h3>Vacinas e exames em atraso</h3>
+                </div>
+
+                <div class="carousel-slide" style="background-color: #000000;">
+                    <h3>Prevenção é cuidado. Agende uma consulta.</h3>
+                </div>
+
+                <div class="carousel-indicators">
+                    <span class="indicator active"></span>
+                    <span class="indicator"></span>
+                    <span class="indicator"></span>
+                    <span class="indicator"></span>
+                    <span class="indicator"></span>
+                    <span class="indicator"></span>
+                </div>
+            </div>
+
+            <!-- POST 2 - FEED ÚNICO -->
+            <div class="card" style="margin-top: 32px;">
+                <div class="card-header">
+                    <div class="card-icon"></div>
+                    <h3 class="card-title">A importância de uma clínica veterinária de confiança</h3>
+                </div>
+                <div class="card-content">
+                    <p>A saúde do seu pet exige atenção, conhecimento técnico e compromisso com a vida.</p>
+                    <p style="margin-top: 12px;">Nossa clínica trabalha com atendimento responsável, profissionais qualificados e cuidado individualizado em cada consulta.</p>
+                </div>
+                <a href="#contato" class="btn btn-full">Entre em contato</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="cta-section" id="contato">
+        <div class="container">
+            <h2 class="cta-title">Cuide da saúde do seu pet com responsabilidade</h2>
+            <p class="cta-text">Agende uma consulta e ofereça ao seu pet o cuidado que ele merece. Nossa equipe está pronta para atender com profissionalismo, ética e dedicação.</p>
+            <a href="#" class="btn">Agendar Consulta Agora</a>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Clínica Veterinária - Todos os direitos reservados</p>
+            <p style="margin-top: 8px;">Desenvolvido com o padrão BLACK 360º</p>
+        </div>
+    </footer>
+
+</body>
+</html>
